@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #F4F0E7; }
+  a { color: #5C7A6C; }
+  a:hover { color: #2E3330; }
+</style>
+</helmet>
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 40px 120px; font-family: 'Jost', sans-serif; display: flex; flex-direction: column; gap: 44px;">
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B6F69;">Auditoria de referências · Entre o Brincar e o Sintoma</div>
+    <div style="font-family: 'EB Garamond', serif; font-size: 42px; line-height: 1.12; color: #2E3330; text-wrap: pretty;">Todas as citações do material, onde estão e o que falta</div>
+    <div style="font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.55; color: #4E544E; text-wrap: pretty; max-width: 760px;">Levantamento feito sobre o arquivo que a Ana enviou. As páginas são as do sumário dela. Leve esta lista para ela e pergunte, item por item, a referência completa — autor, título, veículo, ano, páginas.</div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+    <div style="flex: 1; min-width: 200px; background: #FBF8F1; padding: 22px 24px; border-top: 3px solid #5C7A6C; display: flex; flex-direction: column; gap: 6px;">
+      <div style="font-family: 'EB Garamond', serif; font-size: 38px; color: #2E3330;">33</div>
+      <div style="font-size: 13px; font-weight: 300; line-height: 1.5; color: #4E544E;">citações e menções de autor no texto</div>
+    </div>
+    <div style="flex: 1; min-width: 200px; background: #FBF8F1; padding: 22px 24px; border-top: 3px solid #DFAA61; display: flex; flex-direction: column; gap: 6px;">
+      <div style="font-family: 'EB Garamond', serif; font-size: 38px; color: #2E3330;">11</div>
+      <div style="font-size: 13px; font-weight: 300; line-height: 1.5; color: #4E544E;">entradas na bibliografia atual</div>
+    </div>
+    <div style="flex: 1; min-width: 200px; background: #FBF8F1; padding: 22px 24px; border-top: 3px solid #C08A7D; display: flex; flex-direction: column; gap: 6px;">
+      <div style="font-family: 'EB Garamond', serif; font-size: 38px; color: #2E3330;">23</div>
+      <div style="font-size: 13px; font-weight: 300; line-height: 1.5; color: #4E544E;">citadas no texto <strong style="font-weight: 500;">sem</strong> entrada na bibliografia</div>
+    </div>
+    <div style="flex: 1; min-width: 200px; background: #FBF8F1; padding: 22px 24px; border-top: 3px solid #A8BEB2; display: flex; flex-direction: column; gap: 6px;">
+      <div style="font-family: 'EB Garamond', serif; font-size: 38px; color: #2E3330;">4</div>
+      <div style="font-size: 13px; font-weight: 300; line-height: 1.5; color: #4E544E;">entradas incompletas ou com link de busca no lugar da fonte</div>
+    </div>
+  </div>
+
+  <!-- BLOCO 1 -->
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="font-family: 'EB Garamond', serif; font-size: 28px; color: #2E3330;">1 · Citadas no texto, ausentes da bibliografia</div>
+      <div style="font-size: 14px; font-weight: 300; line-height: 1.6; color: #4E544E; max-width: 760px; text-wrap: pretty;">Estas são as urgentes. Citação sem referência é o erro que mais desqualifica um livro técnico — e o único que um leitor da área percebe na primeira leitura.</div>
+    </div>
+
+    <div style="border: 1px solid rgba(46,51,48,0.16); background: #FBF8F1;">
+      <div style="display: flex; background: #5C7A6C; color: #FFFFFF; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;">
+        <div style="width: 60px; padding: 12px 14px; border-right: 1px solid rgba(251,248,241,0.25);">Pág.</div>
+        <div style="flex: 1.3; padding: 12px 14px; border-right: 1px solid rgba(251,248,241,0.25);">Seção</div>
+        <div style="flex: 1.1; padding: 12px 14px; border-right: 1px solid rgba(251,248,241,0.25);">Como aparece</div>
+        <div style="flex: 1.3; padding: 12px 14px;">O que pedir a ela</div>
+      </div>
+      <sc-for list="{{ faltantes }}" as="r" hint-placeholder-count="12">
+        <div style="display: flex; border-bottom: 1px solid rgba(46,51,48,0.10); font-size: 13px; font-weight: 300; color: #2E3330;">
+          <div style="width: 60px; padding: 13px 14px; border-right: 1px solid rgba(46,51,48,0.10); color: #6B6F69;">{{ r.pag }}</div>
+          <div style="flex: 1.3; padding: 13px 14px; border-right: 1px solid rgba(46,51,48,0.10);">{{ r.sec }}</div>
+          <div style="flex: 1.1; padding: 13px 14px; border-right: 1px solid rgba(46,51,48,0.10); font-family: 'EB Garamond', serif; font-size: 15px;">{{ r.cite }}</div>
+          <div style="flex: 1.3; padding: 13px 14px; color: #4E544E;">{{ r.falta }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- BLOCO 2 -->
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="font-family: 'EB Garamond', serif; font-size: 28px; color: #2E3330;">2 · Autores mencionados sem citação de obra</div>
+      <div style="font-size: 14px; font-weight: 300; line-height: 1.6; color: #4E544E; max-width: 760px; text-wrap: pretty;">Aqui o nome aparece no corpo do texto — “Winnicott mostrou que…” — sem indicar de qual obra veio a afirmação. Em livro isso é aceitável quando é conhecimento consolidado, mas cada afirmação específica precisa de fonte. Vale perguntar a ela quais destes trechos vêm de leitura direta e quais de memória de formação.</div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+      <sc-for list="{{ autores }}" as="a" hint-placeholder-count="8">
+        <div style="width: 336px; background: #FBF8F1; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; border-left: 3px solid #A8BEB2;">
+          <div style="font-family: 'EB Garamond', serif; font-size: 20px; color: #2E3330;">{{ a.nome }}</div>
+          <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B6F69;">{{ a.onde }}</div>
+          <div style="font-size: 13px; font-weight: 300; line-height: 1.6; color: #4E544E; text-wrap: pretty;">{{ a.nota }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- BLOCO 3 -->
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="font-family: 'EB Garamond', serif; font-size: 28px; color: #2E3330;">3 · A bibliografia atual, item por item</div>
+      <div style="font-size: 14px; font-weight: 300; line-height: 1.6; color: #4E544E; max-width: 760px; text-wrap: pretty;">Onze entradas, nenhuma em NBR 6023 ainda. Marquei o que cada uma precisa. Duas exigem atenção especial: a entrada de Anna Freud está escrita como anotação de aula, e a seção “Revistas eletrônicas” traz URLs de busca do Bing em vez do endereço do artigo — isso não pode ir impresso.</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <sc-for list="{{ bib }}" as="b" hint-placeholder-count="11">
+        <div style="background: #FBF8F1; padding: 20px 24px; display: flex; gap: 20px; align-items: flex-start; border-left: 3px solid {{ b.cor }};">
+          <div style="width: 26px; font-family: 'EB Garamond', serif; font-size: 18px; color: #6B6F69;">{{ b.n }}</div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 7px;">
+            <div style="font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.45; color: #2E3330; text-wrap: pretty;">{{ b.entrada }}</div>
+            <div style="font-size: 12.5px; font-weight: 300; line-height: 1.6; color: #4E544E; text-wrap: pretty;"><strong style="font-weight: 500; color: #2E3330;">{{ b.status }}</strong> · {{ b.nota }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- BLOCO 4 -->
+  <div style="background: #5C7A6C; padding: 38px 40px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #FFFFFF;">Como levar isso para ela</div>
+    <div style="font-family: 'EB Garamond', serif; font-size: 24px; line-height: 1.3; color: #FFFFFF; max-width: 700px; text-wrap: pretty;">Não pergunte “quais são suas referências?”. Pergunte uma por uma, na ordem da tabela.</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 26px;">
+      <div style="flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #DFAA61;">Pergunta que funciona</div>
+        <div style="font-size: 14px; font-weight: 300; line-height: 1.7; color: #FFFFFF; text-wrap: pretty;">“Na página 11 você escreve (Henriques et al., 2024). Você tem o artigo salvo? Preciso do título, da revista e do link.”</div>
+      </div>
+      <div style="flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #DFAA61;">Se ela não achar a fonte</div>
+        <div style="font-size: 14px; font-weight: 300; line-height: 1.7; color: #FFFFFF; text-wrap: pretty;">Duas saídas honestas: reescrever a frase sem atribuição, ou substituir por uma fonte que ela tenha em mãos. Manter a citação sem a referência não é uma delas.</div>
+      </div>
+      <div style="flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #DFAA61;">Prioridade</div>
+        <div style="font-size: 14px; font-weight: 300; line-height: 1.7; color: #FFFFFF; text-wrap: pretty;">Comece pelas páginas 11 a 13 e 20 a 22: é onde a densidade de citação é maior e onde o texto faz afirmações sobre dados — tempo de tela, impacto cognitivo. Justamente as que um leitor vai querer verificar.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const faltantes = [
+      { pag: "11", sec: "Impactos da tecnologia na clínica infantil", cite: "(Henriques et al., 2024)", falta: "Artigo completo: título, revista, volume, ano. Nome dos coautores." },
+      { pag: "11", sec: "Impactos da tecnologia na clínica infantil", cite: "(Gomes & Gama, 2024)", falta: "Referência integral. Nomes completos dos dois autores." },
+      { pag: "12", sec: "Impacto cognitivo e neurológico", cite: "(Cavalcanti et al., 2024)", falta: "Provavelmente “Cavalcanti de Medeiros & Peixoto Junior”, citado solto no fim do arquivo. Confirmar se é o mesmo texto." },
+      { pag: "12", sec: "Impacto cognitivo e neurológico", cite: "(Sociedade Brasileira de Pediatria, 2019)", falta: "Qual manual da SBP. O mais provável é o de saúde de crianças e adolescentes na era digital — confirmar ano e título." },
+      { pag: "12", sec: "Impacto econômico e social", cite: "(Trindade, 2024)", falta: "Referência integral. É artigo, livro ou dissertação?" },
+      { pag: "13", sec: "Recomendações práticas", cite: "(Revista FT, 2024)", falta: "Revista não é autor. Precisa do autor do artigo, do título e do volume." },
+      { pag: "13", sec: "Recomendações práticas", cite: "AAP (American Academy of Pediatrics)", falta: "Citado sem ano. Qual documento e de quando." },
+      { pag: "15", sec: "Transferência na clínica infantil", cite: "(Moreira, 2018)", falta: "Referência integral." },
+      { pag: "15", sec: "Transferência na clínica infantil", cite: "(Sousa et al., 2023)", falta: "Referência integral e coautores." },
+      { pag: "16", sec: "O simbólico e a linguagem", cite: "(Vorcaro, 1999)", falta: "Provável Ângela Vorcaro — confirmar obra e editora." },
+      { pag: "16", sec: "O simbólico e a linguagem", cite: "(Tafuri, 2003)", falta: "Referência integral." },
+      { pag: "20", sec: "Fundamentos do modelo de escuta", cite: "(Freud, 1940)", falta: "Qual texto de 1940. Edição usada (Standard, Companhia das Letras, Imago?)." },
+      { pag: "20", sec: "Fundamentos do modelo de escuta", cite: "(Lacan, 2003)", falta: "Qual seminário ou escrito. 2003 é ano de edição brasileira — precisa do título." },
+      { pag: "20", sec: "Fundamentos do modelo de escuta", cite: "(Dolto, 1991)", falta: "Qual obra de Françoise Dolto e editora." },
+      { pag: "20", sec: "Fundamentos do modelo de escuta", cite: "(Winnicott, 1971)", falta: "Quase certamente “O brincar e a realidade” — confirmar e fixar a edição usada em todo o livro." },
+      { pag: "20", sec: "Fundamentos do modelo de escuta", cite: "(Roudinesco, 1998)", falta: "Referência integral. É o Dicionário de psicanálise?" },
+      { pag: "20", sec: "Fundamentos do modelo de escuta", cite: "(Pedó, 2020/2021)", falta: "Data dupla precisa ser resolvida: um ano só, ou duas entradas." },
+      { pag: "21", sec: "Construção e manejo de expectativas", cite: "(Costa-Moura, 2015)", falta: "Referência integral." },
+      { pag: "22", sec: "Ferramentas técnicas e complementares", cite: "(Guimarães, 2016)", falta: "Referência integral." },
+      { pag: "46", sec: "Clínica online com crianças", cite: "(Ferreira, 2023)", falta: "Referência integral." },
+      { pag: "46", sec: "Inserção dos pais na clínica", cite: "(Diniz & Amparo, 2025)", falta: "Referência integral. Verificar se já está publicado." },
+      { pag: "46", sec: "Inserção dos pais na clínica", cite: "(Winnicott, 1975-2023)", falta: "Intervalo de datas não é formato válido. Definir: ano original e ano da edição consultada." },
+      { pag: "46", sec: "Inserção dos pais na clínica", cite: "(Mascarenhas & Trad, 2024)", falta: "Referência integral." }
+    ];
+    const autores = [
+      { nome: "Sigmund Freud", onde: "Págs. 8, 15, 23, 25, 27, 43", nota: "Só o Pequeno Hans está na bibliografia. As menções ao inconsciente, à regressão e à demanda infantil precisam de fonte própria." },
+      { nome: "Melanie Klein", onde: "Págs. 8, 16, 27, 43", nota: "Há uma entrada sobre ela (Cintra & Figueiredo), que é comentário, não obra original. Falta a Klein de primeira mão." },
+      { nome: "Donald Winnicott", onde: "Págs. 8, 16, 20, 23, 27, 43, 44, 48", nota: "O autor mais citado do livro. Uma entrada só (A criança e o seu mundo) não cobre holding, objeto transicional e brincar." },
+      { nome: "Anna Freud", onde: "Pág. 8", nota: "A entrada atual é um artigo sobre ela, com anotação pessoal no meio. Precisa virar referência formal." },
+      { nome: "Jacques Lacan", onde: "Págs. 15, 20, 21, 43", nota: "Citado como (Lacan, 2003) e também sem data. Definir qual seminário." },
+      { nome: "Françoise Dolto", onde: "Págs. 19, 20, 21", nota: "Central no enfoque contemporâneo, ausente da bibliografia." },
+      { nome: "Jean Piaget", onde: "Pág. 39", nota: "Aparece no caso de luto infantil. Se é para sustentar estágios do desenvolvimento, precisa de obra." },
+      { nome: "Christian Dunker", onde: "Seção de revistas", nota: "Mencionado num índice de leitura, não no corpo. Decidir se entra ou sai." }
+    ];
+    const bib = [
+      { n: "01", cor: "#A8BEB2", entrada: "Bigoni, B. L.; Trevisol, M. (2024). Brincando com a transferência: um estudo de caso psicanalítico. Anuário Pesquisa e Extensão Unoesc.", status: "Quase completa", nota: "Falta volume/número e páginas. Citada na pág. 16." },
+      { n: "02", cor: "#A8BEB2", entrada: "Cintra, E. M. U.; Figueiredo, L. C. (2010). Melanie Klein: estilo e pensamento. São Paulo: Escuta.", status: "Completa", nota: "Só não é citada em nenhum ponto do texto. Ou entra numa citação, ou vira “leitura recomendada”." },
+      { n: "03", cor: "#A8BEB2", entrada: "Freud, S. O pequeno Hans (análise da fobia de um menino de cinco anos). Obras completas, vol. 8. Trad. Paulo César de Souza. São Paulo: Companhia das Letras, 2015.", status: "Completa", nota: "Padronizar a grafia do nome (está em minúscula no original) e usar esta edição para todas as citações de Freud." },
+      { n: "04", cor: "#DFAA61", entrada: "Winnicott, D. W. A criança e o seu mundo. 7ª ed. Rio de Janeiro: LTC, 2022.", status: "Precisa limpeza", nota: "O original traz “(1896-1971)”, que são as datas de vida do autor, e uma frase de opinião no fim da entrada. Remover ambas." },
+      { n: "05", cor: "#C08A7D", entrada: "Artigo sobre Anna Freud — Fantoni, M. R.; Fulgencio, L.", status: "Incompleta", nota: "Sem título de artigo, sem veículo, sem ano, com comentário pessoal embutido e um “Freud (1976)” solto no fim. Reescrever do zero." },
+      { n: "06", cor: "#A8BEB2", entrada: "Tesser, E. (2012). O diálogo na clínica de linguagem: considerações sobre transferência e intersubjetividade. São Paulo: PUC-SP.", status: "Quase completa", nota: "Indicar se é dissertação ou tese. Citada na pág. 16." },
+      { n: "07", cor: "#A8BEB2", entrada: "Azevedo, L. J. C. (2018). A transferência na clínica com crianças. Cadernos UniFOA.", status: "Quase completa", nota: "Falta volume e páginas. Citada nas págs. 16 e 16." },
+      { n: "08", cor: "#A8BEB2", entrada: "Fromer, L. (2013). A transferência na clínica infantil: perspectivas inglesa e francesa de psicanálise. São Paulo: PUC-SP.", status: "Quase completa", nota: "Indicar tipo de trabalho. Citada na pág. 16." },
+      { n: "09", cor: "#DFAA61", entrada: "Abreu, L. M.; Traebert, E. (2020). Relação entre tempo de tela e excesso de peso em crianças de seis anos. Ânima Educação.", status: "Não citada", nota: "Boa fonte, mas não aparece no texto — e o tema (peso) não é tratado no livro. Ou entra numa passagem, ou sai." },
+      { n: "10", cor: "#C08A7D", entrada: "Seção “Revistas eletrônicas” — dois links do Bing", status: "Inutilizável", nota: "São URLs de resultado de busca, não endereços de artigo. Os artigos parecem ser da PUC-SP (psicorevista) e da SciELO (RLPF). Precisa abrir, identificar autor e título e refazer a entrada." },
+      { n: "11", cor: "#DFAA61", entrada: "“Referências recomendadas”: Arán, M. (2003) e Martins, M. (2023), sobre configurações familiares", status: "Soltas", nota: "Sem título completo de veículo. E estão fora da lista principal, embora o tema apareça na pág. 45. Unificar numa lista só." }
+    ];
+    return { faltantes, autores, bib };
+  }
+}
+</script>
+</body>
+</html>

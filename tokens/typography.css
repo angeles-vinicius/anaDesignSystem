@@ -1,0 +1,34 @@
+:root {
+  --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+
+  /* Display — serif, tight, always sentence case */
+  --type-display-1: 400 92px/1.06 var(--font-serif);
+  --type-display-2: 400 64px/1.08 var(--font-serif);
+  --type-display-3: 400 44px/1.12 var(--font-serif);
+
+  /* Editorial — subtitles, pull quotes, author lines */
+  --type-lede: 400 28px/1.32 var(--font-serif);
+  --type-quote: italic 400 26px/1.42 var(--font-serif);
+  --type-author: 400 34px/1.2 var(--font-serif);
+
+  /* Body */
+  --type-body-lg: 400 19px/1.62 var(--font-serif);
+  --type-body: 400 17px/1.66 var(--font-serif);
+  --type-body-sans: 400 16px/1.58 var(--font-sans);
+  --type-caption: 400 14px/1.5 var(--font-sans);
+
+  /* Labels — Jost, uppercase, wide. The only place letter-spacing is loose. */
+  --type-label: 500 13px/1.2 var(--font-sans);
+  --type-label-sm: 500 11px/1.2 var(--font-sans);
+
+  /* Slide scale — 1920×1080 artboards. Never use the web-scale labels there. */
+  --type-label-slide: 500 32px/1.2 var(--font-sans);
+  --type-label-slide-sm: 500 28px/1.2 var(--font-sans);
+  --tracking-label: 0.24em;
+  --tracking-eyebrow: 0.3em;
+  --tracking-display: -0.005em;
+
+  --measure-prose: 34rem;   /* ~66 characters of EB Garamond at 17px */
+  --measure-lede: 44rem;
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #F4F0E7; }
+  a { color: #5C7A6C; }
+  a:hover { color: #2E3330; }
+</style>
+</helmet>
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 40px 120px; font-family: 'Jost', sans-serif; display: flex; flex-direction: column; gap: 56px;">
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B6F69;">Ana Paula Carneiro · psicanalista · CBO 2515.50</div>
+    <div style="font-family: 'EB Garamond', serif; font-size: 46px; line-height: 1.1; color: #2E3330; text-wrap: pretty;">Plano de lançamento — curso, livro, e-book e apostila</div>
+    <div style="font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.55; color: #4E544E; text-wrap: pretty; max-width: 780px;">Revisão do plano que você montou mais cedo, com o que eu mudaria, o que estava faltando e o que pesquisei de novo. Setembro de 2026.</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 22px;">
+    <div style="font-family: 'EB Garamond', serif; font-size: 30px; color: #2E3330;">O que eu mudaria no seu plano</div>
+    <div style="font-size: 15px; font-weight: 300; line-height: 1.7; color: #4E544E; max-width: 800px; text-wrap: pretty;">O plano está bem construído: o diagnóstico é honesto, a escada de produtos está correta e as fases estão na ordem certa. Seis pontos eu mudaria — e um deles é um erro factual que já corrigi nas peças do livro.</div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <sc-for list="{{ revisoes }}" as="r" hint-placeholder-count="6">
+        <div style="background: #FBF8F1; padding: 26px 30px; display: flex; gap: 24px; align-items: flex-start; border-left: 4px solid #A8BEB2;">
+          <div style="width: 90px; flex-shrink: 0; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #6B6F69; padding-top: 5px;">{{ r.tag }}</div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 9px;">
+            <div style="font-family: 'EB Garamond', serif; font-size: 21px; line-height: 1.3; color: #2E3330; text-wrap: pretty;">{{ r.titulo }}</div>
+            <div style="font-size: 14px; font-weight: 300; line-height: 1.7; color: #4E544E; text-wrap: pretty;">{{ r.texto }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 22px;">
+    <div style="font-family: 'EB Garamond', serif; font-size: 30px; color: #2E3330;">A escada de produtos, ajustada</div>
+    <div style="font-size: 15px; font-weight: 300; line-height: 1.7; color: #4E544E; max-width: 800px; text-wrap: pretty;">Quatro produtos, quatro funções distintas. O que muda em relação ao seu plano: a amostra grátis entra como degrau zero — já está desenhada — e a apostila avulsa ganha um lugar, depois da segunda turma, nunca antes.</div>
+    <div style="border: 1px solid rgba(46,51,48,0.16); background: #FBF8F1;">
+      <div style="display: flex; background: #5C7A6C; color: #FFFFFF; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;">
+        <div style="width: 200px; padding: 13px 16px; border-right: 1px solid rgba(251,248,241,0.25);">Produto</div>
+        <div style="flex: 1; padding: 13px 16px; border-right: 1px solid rgba(251,248,241,0.25);">Função</div>
+        <div style="width: 120px; padding: 13px 16px; border-right: 1px solid rgba(251,248,241,0.25);">Preço</div>
+        <div style="width: 140px; padding: 13px 16px;">Quando</div>
+      </div>
+      <sc-for list="{{ escada }}" as="e" hint-placeholder-count="6">
+        <div style="display: flex; border-bottom: 1px solid rgba(46,51,48,0.10); font-size: 13.5px; font-weight: 300; color: #2E3330;">
+          <div style="width: 200px; padding: 15px 16px; border-right: 1px solid rgba(46,51,48,0.10); font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.35;">{{ e.nome }}</div>
+          <div style="flex: 1; padding: 15px 16px; border-right: 1px solid rgba(46,51,48,0.10); line-height: 1.55; color: #4E544E;">{{ e.funcao }}</div>
+          <div style="width: 120px; padding: 15px 16px; border-right: 1px solid rgba(46,51,48,0.10);">{{ e.preco }}</div>
+          <div style="width: 140px; padding: 15px 16px; color: #6B6F69; line-height: 1.5;">{{ e.quando }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 22px;">
+    <div style="font-family: 'EB Garamond', serif; font-size: 30px; color: #2E3330;">Instagram — o que mudou em 2026</div>
+    <div style="font-size: 15px; font-weight: 300; line-height: 1.7; color: #4E544E; max-width: 800px; text-wrap: pretty;">Seu plano acerta no essencial: perfil separado, três posts por semana, pergunta no fim. Mas os sinais que o algoritmo lê mudaram, e isso muda o modo de escrever cada post.</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+      <sc-for list="{{ insta }}" as="i" hint-placeholder-count="4">
+        <div style="flex: 1; min-width: 300px; background: #FBF8F1; padding: 26px 28px; display: flex; flex-direction: column; gap: 13px; border-top: 3px solid #DFAA61;">
+          <div style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #5C7A6C;">{{ i.tag }}</div>
+          <div style="font-family: 'EB Garamond', serif; font-size: 22px; line-height: 1.3; color: #2E3330; text-wrap: pretty;">{{ i.titulo }}</div>
+          <div style="font-size: 14px; font-weight: 300; line-height: 1.7; color: #4E544E; text-wrap: pretty;">{{ i.texto }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background: #FBF8F1; padding: 28px 30px; display: flex; flex-direction: column; gap: 16px; border-left: 4px solid #5C7A6C;">
+      <div style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #5C7A6C;">Semana padrão — três posts, sem inventar nada novo</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px;">
+        <div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 7px;">
+          <div style="font-family: 'EB Garamond', serif; font-size: 18px; color: #2E3330;">Terça · Reels de 45 s</div>
+          <div style="font-size: 13.5px; font-weight: 300; line-height: 1.65; color: #4E544E; text-wrap: pretty;">Uma pergunta que ela ouve de pais, respondida em três frases. Fala direta para a câmera, sem edição. Serve para ser descoberta.</div>
+        </div>
+        <div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 7px;">
+          <div style="font-family: 'EB Garamond', serif; font-size: 18px; color: #2E3330;">Quinta · Carrossel de 7 telas</div>
+          <div style="font-size: 13.5px; font-weight: 300; line-height: 1.65; color: #4E544E; text-wrap: pretty;">Um conceito técnico aplicado à conduta. É o post que o colega salva e manda para outro colega. Vai no visual do livro — mesma paleta, mesma tipografia.</div>
+        </div>
+        <div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 7px;">
+          <div style="font-family: 'EB Garamond', serif; font-size: 18px; color: #2E3330;">Sábado · Bastidor ou trecho do livro</div>
+          <div style="font-size: 13.5px; font-weight: 300; line-height: 1.65; color: #4E544E; text-wrap: pretty;">Foto simples: a estante, a caixa de brinquedos, uma página do livro. Humaniza e lembra que existe um livro a caminho.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 22px;">
+    <div style="font-family: 'EB Garamond', serif; font-size: 30px; color: #2E3330;">Como vender cada coisa</div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <sc-for list="{{ canais }}" as="c" hint-placeholder-count="3">
+        <div style="background: #FBF8F1; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;">
+            <div style="font-family: 'EB Garamond', serif; font-size: 26px; color: #2E3330;">{{ c.nome }}</div>
+            <div style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5C7A6C;">{{ c.canal }}</div>
+          </div>
+          <div style="font-size: 14px; font-weight: 300; line-height: 1.7; color: #4E544E; text-wrap: pretty;">{{ c.texto }}</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <sc-for list="{{ c.passos }}" as="p" hint-placeholder-count="3">
+              <div style="background: #F4F0E7; padding: 11px 16px; font-size: 12.5px; font-weight: 300; color: #2E3330;">{{ p }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 22px;">
+    <div style="font-family: 'EB Garamond', serif; font-size: 30px; color: #2E3330;">Plataformas — taxas verificadas em setembro de 2026</div>
+    <div style="border: 1px solid rgba(46,51,48,0.16); background: #FBF8F1;">
+      <div style="display: flex; background: #5C7A6C; color: #FFFFFF; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;">
+        <div style="width: 130px; padding: 13px 16px; border-right: 1px solid rgba(251,248,241,0.25);">Plataforma</div>
+        <div style="width: 170px; padding: 13px 16px; border-right: 1px solid rgba(251,248,241,0.25);">Taxa</div>
+        <div style="flex: 1; padding: 13px 16px;">Quando faz sentido</div>
+      </div>
+      <sc-for list="{{ plataformas }}" as="p" hint-placeholder-count="4">
+        <div style="display: flex; border-bottom: 1px solid rgba(46,51,48,0.10); font-size: 13.5px; font-weight: 300; color: #2E3330;">
+          <div style="width: 130px; padding: 15px 16px; border-right: 1px solid rgba(46,51,48,0.10); font-family: 'EB Garamond', serif; font-size: 16px;">{{ p.nome }}</div>
+          <div style="width: 170px; padding: 15px 16px; border-right: 1px solid rgba(46,51,48,0.10);">{{ p.taxa }}</div>
+          <div style="flex: 1; padding: 15px 16px; line-height: 1.55; color: #4E544E;">{{ p.quando }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="font-size: 13px; font-weight: 300; line-height: 1.65; color: #6B6F69; max-width: 800px; text-wrap: pretty;">Recomendação mantida: Kiwify para o curso. Taxa plana igual em Pix, cartão e boleto, hospedagem de vídeo inclusa e configuração em menos de uma hora. Só vale trocar por Hotmart se afiliados entrarem na estratégia, e isso não é para o primeiro ano. Nenhuma das duas emite nota fiscal — só a Eduzz.</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 22px;">
+    <div style="font-family: 'EB Garamond', serif; font-size: 30px; color: #2E3330;">O que estava faltando no plano</div>
+    <div style="font-size: 15px; font-weight: 300; line-height: 1.7; color: #4E544E; max-width: 800px; text-wrap: pretty;">Nove pontos que ainda não estavam ali e que costumam aparecer tarde, quando já custam caro.</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+      <sc-for list="{{ faltando }}" as="f" hint-placeholder-count="9">
+        <div style="width: 320px; background: #FBF8F1; padding: 24px 26px; display: flex; flex-direction: column; gap: 9px; border-top: 3px solid #C08A7D;">
+          <div style="font-family: 'EB Garamond', serif; font-size: 19px; line-height: 1.25; color: #2E3330; text-wrap: pretty;">{{ f.titulo }}</div>
+          <div style="font-size: 13.5px; font-weight: 300; line-height: 1.65; color: #4E544E; text-wrap: pretty;">{{ f.texto }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="background: #5C7A6C; padding: 40px 44px; display: flex; flex-direction: column; gap: 22px;">
+    <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #DFAA61;">Se ela só puder fazer três coisas</div>
+    <div style="font-family: 'EB Garamond', serif; font-size: 28px; line-height: 1.25; color: #FFFFFF; max-width: 720px; text-wrap: pretty;">Perfil profissional com três posts por semana. Uma aula gratuita no YouTube que capta e-mail. Uma turma piloto de dez pessoas.</div>
+    <div style="font-size: 14.5px; font-weight: 300; line-height: 1.75; color: #FFFFFF; max-width: 760px; text-wrap: pretty;">Nessa ordem, e sem pular. O livro impresso, o ISBN e a apostila avulsa podem esperar — nenhum deles vende sozinho, e todos ficam melhores depois que existe audiência. A aula do YouTube é a única peça do plano que trabalha vinte e quatro horas por dia sem ela.</div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      revisoes: [
+        { tag: "Correção", titulo: "Ela é psicanalista, não psicóloga — e isso muda a régua toda", texto: "O plano tratava a Nota Técnica do CFP como limite de divulgação. Não se aplica: psicanálise não é profissão regulamentada e ela não tem CRP. A credencial correta é “Psicanalista · Instituto Lótus de Psicanálise · CBO 2515.50 · reg. 2515.50/07109”. Na prática isso libera linguagem e formato, mas não dispensa o cuidado ético que importa de verdade: nenhum caso clínico identificável, nenhuma promessa de cura. Já corrigi em todas as peças do livro." },
+        { tag: "Ajuste", titulo: "A meta de 90 dias é otimista para quem ainda não fechou o manuscrito", texto: "Ela tem conteúdo pronto como aula, não como livro: 23 citações sem referência, bibliografia com URLs de busca do Bing e anexo incompleto. Fechar isso é trabalho de semanas, não de dias. Eu separaria em duas trilhas paralelas: a trilha de audiência começa agora (não depende do livro), e a trilha editorial corre atrás. O curso pode rodar antes do livro estar impresso. A favor dela: aceita gravar vídeo, fazer live, aparecer em foto, escrever os posts e responder direct — não há travamento de exposição, que é o gargalo mais comum nesse tipo de projeto. O gargalo aqui é só o calendário, e ele ainda não tem data." },
+        { tag: "Definido", titulo: "R$ 497 na primeira turma, para psicanalistas em formação", texto: "Preço e público estão decididos: R$ 497 por 8 h ao vivo — R$ 62 a hora, defensável — para psicanalistas em formação e recém-formados. Uma ressalva honesta: esse é o segmento com menos dinheiro disponível e o mais sensível a parcelamento. Duas providências tornam o preço viável: parcelamento em até 12 vezes no cartão, que na Kiwify não muda a taxa, e um preço de fundador para quem está na lista — R$ 397 nas primeiras 48 h. Se a primeira turma não encher a R$ 497, o problema não será o preço: será a lista ainda ser pequena." },
+        { tag: "Ajuste", titulo: "Carrinho de 7 dias é longo demais para uma lista pequena", texto: "Sete dias de carrinho aberto funciona com milhares de leads. Com uma lista de cem pessoas, a janela longa só espalha a ansiedade. Quatro dias, com aviso de 48 h e de 12 h, converte melhor nessa escala." },
+        { tag: "Acréscimo", titulo: "Falta uma aula aberta ao vivo antes da venda", texto: "A aula gravada no YouTube é a isca permanente, e está certa. Mas quem compra curso ao vivo quer saber como é estar ao vivo com ela. Uma aula aberta de 60 minutos, com inscrição por e-mail, três dias antes de abrir o carrinho, é o evento que mais converte nesse tipo de produto — e ela já sabe dar aula, que é a parte difícil." },
+        { tag: "Acréscimo", titulo: "Falta definir quem responde o direct", texto: "O plano assume que ela faz tudo. Com três posts por semana e conteúdo técnico, o direct vira o canal de venda principal — e também o primeiro a estrangular a agenda. Vale decidir desde já: uma janela fixa por dia para responder, respostas salvas para as três perguntas que mais repetem, e um link único para quem quer entrar na lista." }
+      ],
+      escada: [
+        { nome: "Amostra grátis (cap. 1)", funcao: "Capta e-mail e prova competência. Já desenhada em 2b.", preco: "Grátis", quando: "Agora" },
+        { nome: "Aula gravada no YouTube", funcao: "Isca permanente. Trabalha sozinha, indexa no Google, alimenta os Reels.", preco: "Grátis", quando: "Dias 30–45" },
+        { nome: "E-book", funcao: "Primeira compra. Converte curioso em cliente por um valor que não exige decisão.", preco: "R$ 29–47", quando: "Dias 45–60" },
+        { nome: "Livro impresso", funcao: "Autoridade e presença física. Vende pouco, sustenta tudo o mais.", preco: "R$ 69–89", quando: "Quando o miolo fechar" },
+        { nome: "Imersão ao vivo 8 h", funcao: "Produto principal: apostila impressa, certificado e acesso direto a ela. Presença mais atividade final.", preco: "R$ 497", quando: "Dias 61–90" },
+        { nome: "Apostila avulsa", funcao: "Só depois da segunda turma, e só para quem não pôde comprar o curso.", preco: "R$ 67", quando: "Depois" }
+      ],
+      insta: [
+        { tag: "O sinal que importa agora", titulo: "Compartilhamento no direct, não curtida", texto: "Curtida virou sinal fraco; salvamento e envio a um amigo pesam muito mais. Para o público dela isso é uma boa notícia: conteúdo técnico é justamente o que um profissional manda para um colega. O pedido no fim do post deixa de ser “comenta aí” e passa a ser “manda para alguém que atende criança”." },
+        { tag: "Mistura de formatos", titulo: "Reels para ser achada, carrossel para ser respeitada", texto: "Reels entrega alcance novo; carrossel gera salvamento e constrói autoridade. A recomendação atual de mercado fica em torno de dois terços de Reels e um terço de carrossel. Para ela eu equilibraria mais — o carrossel é onde o conteúdo denso dela brilha, e é o formato que se transforma direto em página de apostila." },
+        { tag: "Território", titulo: "Perfil sem tema definido perde alcance", texto: "Quando o algoritmo não consegue categorizar o perfil, ele distribui para audiência fria que não engaja. É o argumento mais forte a favor de separar o perfil profissional do pessoal: não é estética, é distribuição. O território dela tem nome e é estreito de propósito — clínica infantil na contemporaneidade." },
+        { tag: "Hashtags", titulo: "Três a cinco, e como categoria", texto: "Hashtag não aumenta alcance mais; serve para o algoritmo classificar o assunto. Cinco fixas, sempre as mesmas, todas de nicho: psicanálise infantil, clínica com crianças, Winnicott, brincar, infância e telas." }
+      ],
+      canais: [
+        { nome: "O curso", canal: "Kiwify + lista de e-mail", texto: "É o único produto que precisa de lançamento de verdade. A lista é o ativo: quem entrou pela amostra grátis ou pela aula do YouTube recebe o convite antes do feed, com preço e vaga de fundador. O feed só entra no dia 2 do carrinho.", passos: ["Lista de espera sem preço e sem data", "Aula aberta ao vivo 3 dias antes", "Carrinho de 4 dias", "Avisos em 48 h e 12 h", "Depoimentos na 2ª turma"] },
+        { nome: "O livro impresso", canal: "Amazon KDP + venda direta", texto: "Impressão sob demanda elimina estoque e custo inicial, mas a margem é baixa e o frete afasta. O livro não é produto de receita — é prova de autoridade. Ela vende melhor de mão em mão: no fim da imersão, em palestra, em evento de formação, com assinatura. Esse exemplar assinado vale mais para o aluno do que o desconto.", passos: ["ISBN pela Câmara Brasileira do Livro", "Ficha catalográfica com bibliotecário", "KDP para quem está longe", "Caixa de 20 exemplares para eventos"] },
+        { nome: "O e-book", canal: "Kiwify (principal) + KDP (alcance)", texto: "Na Kiwify ela fica com quase tudo e, mais importante, com o e-mail do comprador — que é o que transforma a venda de R$ 39 em venda de R$ 497 três meses depois. Na Amazon ela não recebe o contato, mas aparece para quem busca “psicanálise infantil” sem nunca ter ouvido falar dela. Vale estar nos dois, com a Kiwify como destino de todo link que ela mesma publica.", passos: ["EPUB refluível, capa 1600 × 2560", "Preço igual nos dois canais", "Order bump: apostila por R$ 27 a mais", "Link da Kiwify na bio"] }
+      ],
+      plataformas: [
+        { nome: "Kiwify", taxa: "8,99% + R$ 2,49", quando: "Recomendada. Taxa igual em Pix, cartão e boleto, área de membros e hospedagem de vídeo inclusas, sem mensalidade." },
+        { nome: "Hotmart", taxa: "9,9% + R$ 1,00", quando: "Só se afiliados forem central — tem a maior rede do Brasil. Cobra mais R$ 2,49 se usar o player nativo." },
+        { nome: "Eduzz", taxa: "variável", quando: "A única das três que emite nota fiscal automaticamente. Se a burocracia fiscal for o gargalo, pesa a favor." },
+        { nome: "Amazon KDP", taxa: "royalty 35–70%", quando: "Só para livro e e-book. Impressão sob demanda, sem estoque. Não entrega o contato do comprador." }
+      ],
+      faltando: [
+        { titulo: "Contrato com o aluno", texto: "Antes da primeira venda: o que está incluído, carga horária, política de reposição de aula perdida, se a gravação fica disponível e por quanto tempo. Sem isso escrito, cada exceção vira negociação." },
+        { titulo: "A atividade final precisa existir antes da venda", texto: "O certificado agora exige presença mais uma atividade entregue — decisão boa, dá consistência, mas cria obrigação. A atividade tem de estar escrita, com prazo e critério, e alguém tem de corrigir. Numa turma de dez, um estudo de caso de uma página resolve; acima de vinte, começa a pesar." },
+        { titulo: "Autorização do Instituto Lótus, por escrito", texto: "O certificado sai com o nome e a logo do Lótus. Isso exige autorização formal deles, o arquivo da logo em vetor e a confirmação de como o nome pode ser citado. É a pendência capaz de travar a emissão no dia seguinte ao curso — e o selo do certificado está desenhado como marcador de posição até a logo chegar." },
+        { titulo: "Gravação da turma ao vivo", texto: "A imersão ao vivo, gravada, vira produto gravado na terceira turma — mesmo conteúdo, sem ela presente. Só funciona se ela avisar aos alunos desde a primeira turma e gravar com áudio decente." },
+        { titulo: "Os 7 dias de arrependimento", texto: "É obrigação do Código de Defesa do Consumidor, não cortesia. Precisa estar escrito na página de vendas. Num curso ao vivo, define também o que acontece se a pessoa desistir depois da primeira aula." },
+        { titulo: "Permissão dos casos clínicos", texto: "O ponto mais grave e o menos urgente na aparência. Cinco casos reais no livro. Antes de publicar: anonimização real (não só trocar o nome) e autorização dos responsáveis por escrito." },
+        { titulo: "Marca separada do Instituto Lótus", texto: "O curso é dela, não da instituição. Vale confirmar com o Lótus se pode citar a formação no certificado e como. Confusão de marca gera problema com a instituição e com o aluno." },
+        { titulo: "Onde mora a lista", texto: "Planilha não é lista. Precisa de uma ferramenta que capture, confirme o consentimento e permita descadastro — exigência da LGPD. No volume dela, o plano gratuito de qualquer serviço de e-mail resolve." },
+        { titulo: "Página de vendas de verdade", texto: "Link na bio levando para o direct não converte. Uma página só, com a oferta, o que está incluído, quem ela é, as datas, o preço, o botão e o prazo de arrependimento." },
+        { titulo: "Como ela vai medir", texto: "Sem número não há plano. Três métricas bastam: pessoas na lista, taxa de abertura do e-mail, alunos matriculados. Seguidor não é métrica." },
+        { titulo: "Segunda turma já no calendário", texto: "Definir a data da segunda turma antes de vender a primeira. É o que permite dizer “a próxima é em março” a quem não pode agora — em vez de perder a pessoa." }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

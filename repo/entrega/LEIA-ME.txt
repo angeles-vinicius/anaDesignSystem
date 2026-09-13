@@ -1,0 +1,140 @@
+ENTRE O BRINCAR E O SINTOMA
+Ana Paula Carneiro · Recife · 2026
+
+Pacote fechado. Todos os arquivos abrem direto — nada aqui depende de
+exportar de outro programa antes de usar.
+
+Cada peça vem em dois formatos: um editável, que sobe para o Google Drive
+e vira Documentos, Apresentações ou Planilhas, e um PDF pronto para
+imprimir ou enviar.
+
+Para subir ao Drive: arraste o arquivo para uma pasta do Google Drive,
+clique com o botão direito > Abrir com > Documentos/Apresentações/
+Planilhas Google. Ele é convertido e fica editável online.
+
+
+================================================================
+1 · O LIVRO
+================================================================
+
+Livro - miolo (impressao 16x24).pdf
+   61 páginas, 16 x 24 cm, com capa, créditos, dedicatória, epígrafe,
+   apresentação, as 4 partes completas, referências, Anexo A e sobre a
+   autora. É o arquivo que vai para a gráfica.
+
+Livro - miolo (Google Docs).docx
+   O mesmo conteúdo em Word, página já configurada em 16 x 24 cm.
+   Para revisão de texto e para o revisor trabalhar com controle de
+   alterações.
+
+Livro - capa frente (16x24).pdf
+   Só a frente. Serve para divulgação e para o catálogo.
+
+Livro - capa aberta para grafica (34,6x24,6).pdf
+   Contracapa + lombada + capa num arquivo só, com sangria de 3 mm e
+   espaço reservado para o código de barras do ISBN.
+
+   ATENÇÃO: a lombada está provisória em 2 cm. Ela depende do número
+   final de páginas e da gramatura do papel. Peça esse número à gráfica
+   e me avise para eu ajustar antes de fechar a arte.
+
+Livro - referencias a confirmar (Google Sheets).xlsx
+   As citações que aparecem no texto e ainda não têm entrada na
+   bibliografia, mais as entradas a corrigir no formato NBR 6023.
+   Três abas: citações sem referência, bibliografia atual e como usar.
+
+
+================================================================
+2 · O E-BOOK
+================================================================
+
+E-book - Entre o Brincar e o Sintoma.epub
+   Capa embutida, sumário navegável, 8 capítulos. Validado no
+   EpubCheck sem nenhum erro ou aviso — aceito na Amazon KDP, Google
+   Play Books, Apple Books e Kobo.
+
+E-book - capa 1600x2400.png
+   A imagem que as lojas pedem como miniatura do produto.
+
+
+================================================================
+3 · A IMERSÃO
+================================================================
+
+Imersao - slides (Google Slides).pptx
+   13 slides editáveis, com notas do apresentador.
+Imersao - slides.pdf
+   Os mesmos slides em PDF, para enviar ou projetar sem depender de
+   programa.
+
+Imersao - apostila de estudo.pdf / (Google Docs).docx
+   33 páginas A4. Todo o conteúdo do livro organizado para estudo:
+   cada parte abre com a lista das suas seções e fecha com uma página
+   de anotações.
+
+Imersao - caderno de anexos.pdf / (Google Docs).docx
+   As 3 fichas de trabalho, uma por página, para imprimir em folha
+   solta: entrevista com os pais, observação do brincar e orientação
+   de telas para a família.
+
+Imersao - certificado (Google Slides).pptx / .pdf
+   1 slide em A4 paisagem. Troque o nome, o código de validação e a
+   data, e imprima.
+
+Imersao - controle de alunos e certificados (Google Sheets).xlsx
+   Turma, lista de espera e instruções. A coluna de status de
+   pagamento já tem lista suspensa (Pago / Parcial / Pendente) e todas
+   as abas têm filtro no cabeçalho.
+
+
+================================================================
+4 · DIVULGAÇÃO
+================================================================
+
+Divulgacao - amostra gratis.pdf / (Google Docs).docx
+   Capa + introdução + um caso clínico completo + chamada para o livro.
+   É a isca digital: entregue em troca do e-mail.
+
+
+================================================================
+5 · A MARCA
+================================================================
+
+Marca - design system (Google Slides).pptx / .pdf
+   6 slides: cores com os códigos HEX, tipografia, elementos gráficos,
+   formatos oficiais e o que não fazer. É o arquivo a entregar a
+   qualquer designer ou gráfica.
+
+
+================================================================
+FORMATOS OFICIAIS
+================================================================
+
+Livro          16 x 24 cm, sangria 3 mm
+Capa aberta    34,6 x 24,6 cm (lombada provisória de 2 cm)
+Apostila       A4 retrato
+Certificado    A4 paisagem
+Slides         1920 x 1080 px
+Tipografia     EB Garamond (títulos e corpo) e Jost (rótulos e fichas)
+
+Cores
+Papel #FBF8F1 · Areia #F4F0E7 · Fundo #E9E6DF
+Verde escuro #5C7A6C · Verde urso #6E8B7E · Verde médio #8FA79B
+Verde claro #A8BEB2 · Ocre #DFAA61 · Rosa #E7C8C2 · Tinta #2E3330
+
+Texto branco só sobre verde escuro ou tinta.
+
+
+================================================================
+PENDÊNCIAS DO LIVRO
+================================================================
+
+- ISBN: solicitar à Câmara Brasileira do Livro.
+- Ficha catalográfica (CIP): com o ISBN em mãos, qualquer bibliotecário
+  com CRB faz em um dia. Há uma página reservada para ela no miolo.
+- Lombada: confirmar a largura com a gráfica.
+- Dedicatória, agradecimentos e apresentação: as páginas existem no
+  miolo com o texto entre colchetes, esperando o seu.
+- Referências: conferir a planilha de referências a confirmar.
+
+Para a gráfica, peça sempre "PDF para impressão" com 3 mm de sangria.

@@ -1,0 +1,15 @@
+:root {
+  /* The system is built from flat blocks. Default radius is zero;
+     roundness is reserved for the toy shapes and pills. */
+  --radius-0: 0px;
+  --radius-1: 3px;
+  --radius-pill: 999px;
+
+  --rule-thin: 1px;
+  --rule-accent: 3px;
+  --rule-accent-width: 92px;
+
+  --shadow-page: 0 40px 90px rgba(46, 51, 48, 0.22);
+  --shadow-card: 0 1px 2px rgba(46, 51, 48, 0.08);
+  --shadow-lift: 0 6px 18px rgba(46, 51, 48, 0.12);
+}

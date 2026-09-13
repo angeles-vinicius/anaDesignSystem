@@ -1,0 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap");
+
+/* Ana Carneiro — webfonts.
+   Both families are Google Fonts, loaded by the @import above so this file works
+   offline-of-a-build with no binaries to ship. If the brand later licenses
+   self-hosted files, drop them in assets/fonts/ and replace the @import with
+   @font-face rules pointing at them (family names must stay identical). */

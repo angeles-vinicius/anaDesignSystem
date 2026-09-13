@@ -1,0 +1,49 @@
+:root {
+  /* Ink — from the cover's text stack */
+  --ink-900: #2E3330;
+  --ink-800: #3B403B;
+  --ink-700: #4E544E;
+  --ink-500: #6B6F69;
+
+  /* Paper */
+  --paper-100: #FBF8F1;
+  --paper-200: #F4F0E7;
+  --paper-300: #EFEBE1;
+  --paper-400: #E9E6DF;
+
+  /* Sage — the primary brand colour (spine bar, blocks, bear) */
+  --sage-800: #5C7A6C; /* the only sage that carries text: #FFF = 4.70:1 */
+  --sage-700: #6E8B7E;
+  --sage-500: #8FA79B;
+  --sage-300: #A8BEB2;
+
+  /* Warm accents — used one at a time, never together as a gradient */
+  --blush-300: #E7C8C2;
+  --amber-500: #DFAA61;
+  --clay-500: #C79A6B;
+
+  /* Lines */
+  --line-strong: rgba(46, 51, 48, 0.22);
+  --line-soft: rgba(46, 51, 48, 0.10);
+  --line-hair: rgba(46, 51, 48, 0.07);
+
+  /* Semantic aliases — prefer these in components */
+  --text-strong: var(--ink-900);
+  --text-body: var(--ink-700);
+  --text-mute: var(--ink-500);
+  --text-on-sage: #FFFFFF; /* only over --sage-800 */
+  --text-on-paper-label: var(--ink-700);
+
+  --surface-page: var(--paper-200);
+  --surface-card: var(--paper-100);
+  --surface-sunken: var(--paper-400);
+  --surface-brand: var(--sage-700);
+  --surface-brand-ink: var(--sage-800); /* sage ground WHEN it holds text */
+  --surface-brand-soft: var(--sage-300);
+
+  --accent-rule: var(--amber-500);
+  --accent-soft: var(--blush-300);
+
+  --border-default: var(--line-strong);
+  --border-subtle: var(--line-soft);
+}

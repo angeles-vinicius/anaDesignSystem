@@ -1,0 +1,25 @@
+<!-- @dsCard group="Components" viewport="700x180" subtitle="Barra sálvia de lombada + itens em Jost" name="Navegação" -->
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--paper-200);font-family:var(--font-sans);color:var(--text-strong)}
+  .lb{font:var(--type-label);letter-spacing:var(--tracking-label);text-transform:uppercase}
+  .nav{position:relative;background:var(--paper-100)}
+  .navbar{position:absolute;left:0;top:0;bottom:0;width:var(--space-2);background:var(--sage-500)}
+  .navin{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 28px 24px 36px;flex-wrap:wrap}
+  .navbrand{font:var(--type-author);font-size:26px;color:var(--text-strong)}
+  .navlinks{display:flex;gap:26px;flex-wrap:wrap}
+  .navlinks a{letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-mute);text-decoration:none;padding-bottom:4px;transition:var(--transition-default)}
+  .navlinks a:hover{color:var(--text-strong)}
+  .navon{color:var(--text-strong) !important;border-bottom:var(--rule-accent) solid var(--accent-rule)}
+</style></head><body>
+<header class="nav">
+  <div class="navbar"></div>
+  <div class="navin">
+    <div class="navbrand">Ana Carneiro</div>
+    <nav class="navlinks">
+      <a href="#" class="lb">Sobre</a><a href="#" class="lb">O livro</a><a href="#" class="lb">Imersões</a><a href="#" class="lb navon">Atendimento</a>
+    </nav>
+  </div>
+</header>
+</body></html>

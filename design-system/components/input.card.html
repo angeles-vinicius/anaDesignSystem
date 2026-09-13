@@ -1,0 +1,19 @@
+<!-- @dsCard group="Components" viewport="700x330" subtitle="Sem cantos arredondados; foco em sálvia" name="Campos de formulário" -->
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--paper-200);font-family:var(--font-sans);color:var(--text-strong)}
+  .lb{font:var(--type-label);letter-spacing:var(--tracking-label);text-transform:uppercase}
+  .fld{display:flex;flex-direction:column;gap:8px}
+  .flb{color:var(--text-mute)}
+  input[type=text],input[type=email],textarea{font:var(--type-body-sans);color:var(--text-strong);background:var(--paper-100);border:1px solid var(--border-default);padding:13px 14px;border-radius:var(--radius-0);transition:var(--transition-default)}
+  input:focus,textarea:focus{outline:none;border-color:var(--sage-700);box-shadow:inset 0 -2px 0 var(--sage-700)}
+  input::placeholder,textarea::placeholder{color:var(--text-mute)}
+</style></head><body>
+<form style="display:flex;flex-direction:column;gap:20px;max-width:30rem" onsubmit="return false">
+  <label class="fld"><span class="lb flb">Nome</span><input type="text" placeholder="Como você se chama"></label>
+  <label class="fld"><span class="lb flb">E-mail</span><input type="email" value="ana@exemplo.com"></label>
+  <label class="fld"><span class="lb flb">O que te trouxe até aqui</span><textarea rows="3" placeholder="Escreva com suas palavras"></textarea></label>
+  <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" checked style="margin-top:3px;accent-color:var(--sage-700)"><span style="font:var(--type-body-sans);color:var(--text-body)">Tenho um ambiente privado para os atendimentos online</span></label>
+</form>
+</body></html>

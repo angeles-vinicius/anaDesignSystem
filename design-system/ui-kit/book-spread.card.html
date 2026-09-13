@@ -1,0 +1,43 @@
+<!-- @dsCard group="Miolo do livro" viewport="1180x820" subtitle="Texto corrido, citação destacada e nota de rodapé" name="Página dupla" -->
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper-200);font-family:var(--font-sans);color:var(--text-strong)}
+  a{color:var(--sage-700);text-decoration:none}
+  a:hover{color:var(--ink-900)}
+  .lb{font:var(--type-label);letter-spacing:var(--tracking-label);text-transform:uppercase}
+  .lbs{font:var(--type-label-sm);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase}
+  .sprd{display:flex;width:1180px;height:820px;box-shadow:var(--shadow-page)}
+  .half{position:relative;flex:1;background:var(--paper-100);padding:76px 64px}
+  .half-r{background:var(--paper-200);border-left:1px solid var(--line-soft)}
+  .txt{font:var(--type-body-lg);color:var(--text-body);margin:0 0 20px;text-wrap:pretty}
+  .h2{font:var(--type-display-3);color:var(--text-strong);margin:14px 0 24px}
+  .q{margin:0 0 22px;border-left:var(--rule-accent) solid var(--sage-700);padding-left:22px}
+  .q p{font:var(--type-quote);color:var(--text-body);margin:0}
+  .sup{font:var(--type-caption);color:var(--sage-700)}
+  .note{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line-soft);padding-top:14px;margin-top:26px}
+  .note .lbs{color:var(--sage-700)}
+  .ntx{font:var(--type-caption);color:var(--text-mute)}
+  .pull{background:var(--sage-300);padding:26px 24px;margin-top:6px}
+  .pull p{font:var(--type-quote);font-style:normal;color:var(--ink-900);margin:0}
+  .fol{position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;color:var(--text-mute)}
+</style></head><body>
+<div class="sprd">
+  <div class="half">
+    <p class="txt">A distinção entre brincar e sintoma organiza boa parte da literatura, mas dissolve-se na prática. A criança que empilha e derruba a mesma torre por quarenta minutos está fazendo as duas coisas ao mesmo tempo.</p>
+    <blockquote class="q"><p>Fazer terapia é um ato de coragem — e para uma criança, quase sempre é a coragem de outro que a leva até lá.</p></blockquote>
+    <p class="txt">O que muda não é a atividade, e sim o lugar de onde escutamos. Cabe ao analista suportar a repetição sem apressar seu sentido.<sup class="sup">1</sup></p>
+    <div class="note"><span class="lbs">1</span><span class="ntx">Sobre o tempo da repetição na clínica com crianças, ver o capítulo cinco.</span></div>
+    <div class="fol"><span class="lbs">38</span></div>
+  </div>
+  <div class="half half-r">
+    <div class="lbs" style="color:var(--text-mute)">Um caso</div>
+    <h2 class="h2">Quarenta minutos de torre</h2>
+    <p class="txt">Chegou por indicação da escola: “não interage”. Nas primeiras seis sessões, construiu e derrubou a mesma estrutura de blocos, sem me olhar.</p>
+    <p class="txt">Na sétima, empurrou a torre na minha direção antes de derrubá-la. A repetição tinha ganhado um destinatário — e foi só então que houve algo a interpretar.</p>
+    <div class="pull"><p>A repetição só se torna material clínico quando encontra um endereço.</p></div>
+    <div class="fol"><span class="lbs">39</span></div>
+  </div>
+</div>
+</body></html>
