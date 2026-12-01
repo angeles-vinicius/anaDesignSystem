@@ -18,6 +18,8 @@ import asyncio
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 FONTES = RAIZ / "assets" / "fonts"
 SAIDA = RAIZ / "entrega"
@@ -127,6 +129,17 @@ async def main() -> int:
         return 1
 
     falhas = 0
+    # .epub e .docx saem das mesmas fontes, sem navegador
+    if not args or any(f.lower() in "epub ebook e-book livro" for f in args):
+        import epub as _epub
+        try:
+            print(f"  ->  {_epub.gerar().name}")
+        except Exception as exc:                          # noqa: BLE001
+            print(f"  !!  epub falhou: {exc}")
+            falhas += 1
+    import docx as _docx
+    _docx.gerar(args[0] if args else "")
+
     async with async_playwright() as p:
         navegador = await p.chromium.launch(args=["--font-render-hinting=none"])
         pagina = await navegador.new_page(viewport={"width": 1400, "height": 1000})

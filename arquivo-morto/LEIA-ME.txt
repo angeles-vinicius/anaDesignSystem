@@ -1,0 +1,27 @@
+ARQUIVO MORTO — NÃO USAR
+========================
+
+Os arquivos desta pasta foram gerados em 11/09/2026 e NÃO refletem as
+fontes atuais do projeto. Estão guardados só como histórico.
+
+O que eles têm de errado
+------------------------
+  - citam Caruaru, que saiu dos materiais
+  - trazem "Ana Carneiro" no lugar de "Ana Paula Carneiro"
+  - não têm a dedicatória nem a apresentação
+  - não têm o apêndice sobre supervisão
+  - o certificado diz 8 horas e não traz o CNPJ
+  - os slides não têm os dois slides de supervisão
+
+Onde está a versão boa
+----------------------
+Em ../entrega/, regerada por `python3 tools/build.py` a partir dos
+.dc.html em ../repo/. O PDF é sempre o arquivo de impressão.
+
+Os .pptx
+--------
+O build ainda não gera PowerPoint: slide depende de posicionamento
+absoluto, e converter HTML para .pptx não preserva isso bem. Para
+certificado, slides da imersão e design system, use o PDF correspondente
+em ../entrega/ — está atualizado. Se um .pptx editável for mesmo
+necessário, exporte pelo Claude Design, que é onde ele sai fiel.

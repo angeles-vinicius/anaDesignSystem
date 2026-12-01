@@ -4,13 +4,17 @@ Ana Paula Carneiro · Recife · 2026
 Pacote fechado. Todos os arquivos abrem direto — nada aqui depende de
 exportar de outro programa antes de usar.
 
-Cada peça vem em dois formatos: um editável, que sobe para o Google Drive
-e vira Documentos, Apresentações ou Planilhas, e um PDF pronto para
-imprimir ou enviar.
+Tudo aqui é GERADO a partir das fontes em ../repo/, por:
 
-Para subir ao Drive: arraste o arquivo para uma pasta do Google Drive,
-clique com o botão direito > Abrir com > Documentos/Apresentações/
-Planilhas Google. Ele é convertido e fica editável online.
+    python3 tools/build.py
+
+Não edite nada desta pasta à mão: a próxima geração sobrescreve. Para
+mudar o conteúdo, edite o .dc.html correspondente em ../repo/ e rode o
+build de novo.
+
+O PDF é sempre o arquivo definitivo — de impressão ou de envio. Os .docx
+marcados "(revisao)" existem só para revisão de texto no Word ou no
+Google Docs: o conteúdo é o mesmo, a diagramação não é a do impresso.
 
 
 ================================================================
@@ -18,14 +22,14 @@ Planilhas Google. Ele é convertido e fica editável online.
 ================================================================
 
 Livro - miolo (impressao 16x24).pdf
-   61 páginas, 16 x 24 cm, com capa, créditos, dedicatória, epígrafe,
-   apresentação, as 4 partes completas, referências, Anexo A e sobre a
-   autora. É o arquivo que vai para a gráfica.
+   68 páginas, 16 x 24 cm: capa, créditos, dedicatória, epígrafe,
+   apresentação, as 4 partes, o apêndice sobre supervisão, referências,
+   Anexo A e sobre a autora. É o arquivo que vai para a gráfica.
+   13.136 palavras.
 
-Livro - miolo (Google Docs).docx
-   O mesmo conteúdo em Word, página já configurada em 16 x 24 cm.
-   Para revisão de texto e para o revisor trabalhar com controle de
-   alterações.
+Livro - miolo (revisao).docx
+   O mesmo texto em Word, para revisão e controle de alterações.
+   A diagramação não é a do impresso — para imprimir, use o PDF.
 
 Livro - capa frente (16x24).pdf
    Só a frente. Serve para divulgação e para o catálogo.
@@ -49,7 +53,7 @@ Livro - referencias a confirmar (Google Sheets).xlsx
 ================================================================
 
 E-book - Entre o Brincar e o Sintoma.epub
-   Capa embutida, sumário navegável, 8 capítulos. Validado no
+   Capa embutida, sumário navegável, 12 capítulos. Validado no
    EpubCheck sem nenhum erro ou aviso — aceito na Amazon KDP, Google
    Play Books, Apple Books e Kobo.
 
@@ -61,25 +65,24 @@ E-book - capa 1600x2400.png
 3 · A IMERSÃO
 ================================================================
 
-Imersao - slides (Google Slides).pptx
-   13 slides editáveis, com notas do apresentador.
 Imersao - slides.pdf
-   Os mesmos slides em PDF, para enviar ou projetar sem depender de
-   programa.
+   15 slides, com o bloco de supervisão. Para projetar ou enviar.
+   O .pptx editável está em ../arquivo-morto/ e NÃO está atualizado —
+   o build ainda não gera PowerPoint.
 
-Imersao - apostila de estudo.pdf / (Google Docs).docx
-   33 páginas A4. Todo o conteúdo do livro organizado para estudo:
+Imersao - apostila de estudo.pdf / (revisao).docx
+   34 páginas A4. Todo o conteúdo do livro organizado para estudo:
    cada parte abre com a lista das suas seções e fecha com uma página
    de anotações.
 
-Imersao - caderno de anexos.pdf / (Google Docs).docx
+Imersao - caderno de anexos.pdf / (revisao).docx
    As 3 fichas de trabalho, uma por página, para imprimir em folha
    solta: entrevista com os pais, observação do brincar e orientação
    de telas para a família.
 
-Imersao - certificado (Google Slides).pptx / .pdf
-   1 slide em A4 paisagem. Troque o nome, o código de validação e a
-   data, e imprima.
+Imersao - certificado.pdf
+   1 página A4 paisagem, 4 horas, com o CNPJ 52.192.215/0001-55.
+   O .pptx editável em ../arquivo-morto/ ainda diz 8 horas: não use.
 
 Imersao - controle de alunos e certificados (Google Sheets).xlsx
    Turma, lista de espera e instruções. A coluna de status de
@@ -91,7 +94,7 @@ Imersao - controle de alunos e certificados (Google Sheets).xlsx
 4 · DIVULGAÇÃO
 ================================================================
 
-Divulgacao - amostra gratis.pdf / (Google Docs).docx
+Divulgacao - amostra gratis.pdf / (revisao).docx
    Capa + introdução + um caso clínico completo + chamada para o livro.
    É a isca digital: entregue em troca do e-mail.
 
@@ -100,7 +103,7 @@ Divulgacao - amostra gratis.pdf / (Google Docs).docx
 5 · A MARCA
 ================================================================
 
-Marca - design system (Google Slides).pptx / .pdf
+Marca - design system.pdf
    6 slides: cores com os códigos HEX, tipografia, elementos gráficos,
    formatos oficiais e o que não fazer. É o arquivo a entregar a
    qualquer designer ou gráfica.
@@ -133,8 +136,14 @@ PENDÊNCIAS DO LIVRO
 - Ficha catalográfica (CIP): com o ISBN em mãos, qualquer bibliotecário
   com CRB faz em um dia. Há uma página reservada para ela no miolo.
 - Lombada: confirmar a largura com a gráfica.
-- Dedicatória, agradecimentos e apresentação: as páginas existem no
-  miolo com o texto entre colchetes, esperando o seu.
-- Referências: conferir a planilha de referências a confirmar.
+- Agradecimentos: a página ainda está com o texto de exemplo entre
+  colchetes. Dedicatória e apresentação já estão escritas.
+- Referências: 8 entradas marcadas [a confirmar] precisam de editora,
+  local ou paginação; e 15 obras são citadas no texto sem entrada na
+  bibliografia. Ver a seção "Citações sem referência" no miolo.
+- Carga horária: o certificado diz 4 horas e os slides descrevem quatro
+  blocos de 2 h. Decidir qual vale e acertar os dois.
+- PowerPoint: o build não gera .pptx. Certificado, slides e design
+  system editáveis precisam ser exportados pelo Claude Design.
 
 Para a gráfica, peça sempre "PDF para impressão" com 3 mm de sangria.
