@@ -1,6 +1,6 @@
-# Ana Carneiro — sistema de design
+# Ana Paula Carneiro — sistema de design
 
-Sistema visual da psicanalista **Ana Carneiro**, derivado da capa aprovada de *Entre o Brincar e o Sintoma* (opção 1a). A capa fixou três coisas que o resto do sistema apenas estende: uma paleta de creme e verde sálvia com acentos quentes, o par tipográfico EB Garamond + Jost, e um vocabulário de blocos chapados e formas de brinquedo.
+Sistema visual da psicanalista **Ana Paula Carneiro**, derivado da capa aprovada de *Entre o Brincar e o Sintoma* (opção 1a). A capa fixou três coisas que o resto do sistema apenas estende: uma paleta de creme e verde sálvia com acentos quentes, o par tipográfico EB Garamond + Jost, e um vocabulário de blocos chapados e formas de brinquedo.
 
 Serve tanto o livro (miolo, sobrecapa) quanto a marca em volta dele: site, imersões, impressos e redes sociais.
 
@@ -52,7 +52,7 @@ O sintoma nunca é tratado como defeito a corrigir. Nos textos institucionais, o
 
 O sistema não usa biblioteca de ícones. No lugar deles, as quatro formas geométricas de brinquedo funcionam como marcadores, e as figuras do carrinho e do ursinho (em `components/toy-figures.card.html`) servem como selo ilustrativo. Se um ícone de interface for inevitável, use traço de 1.5px, ponta reta e a cor `--sage-700`.
 
-Não existe logotipo. Enquanto não houver, a assinatura da marca é o nome **Ana Carneiro** em EB Garamond regular, sentence case, ao lado da barra sálvia.
+Não existe logotipo. Enquanto não houver, a assinatura da marca é o nome **Ana Paula Carneiro** em EB Garamond regular, sentence case, ao lado da barra sálvia.
 
 ## O que tem aqui
 

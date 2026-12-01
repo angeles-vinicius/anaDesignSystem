@@ -63,8 +63,38 @@ Claude Design abrir o projeto, e `repo/` precisa da disposição por finalidade
 para fazer sentido como entrega. Mas o efeito colateral é real: editar uma
 cópia e esquecer a outra faz as versões divergirem em silêncio.
 
-Enquanto conviverem, a regra é: **a raiz é a fonte, `repo/` é o espelho.**
-Editar na raiz, depois copiar para `repo/`.
+A regra correta é o contrário do que esta página dizia antes: **`repo/` é a
+fonte.** Os arquivos que mais importam — `Livro Completo`, `Apostila de
+Estudo`, `Certificado`, `Capa Completa`, `Caderno de Anexos` e `Amostra
+Gratis` — existem **só em `repo/`**, sem cópia na raiz. Quem editasse na raiz
+nunca encontraria o livro.
+
+Dos 17 `.dc.html`, apenas 3 estão de fato duplicados entre a raiz e `repo/`:
+os slides da imersão, os slides do design system e os estudos de formato.
+Nesses três, editar em `repo/` e copiar para a raiz.
+
+---
+
+## Como gerar os entregáveis
+
+`entrega/` é **gerado**, não editado. Para refazê-lo a partir das fontes:
+
+```
+python3 tools/build.py            # tudo
+python3 tools/build.py livro      # só o que casa com "livro"
+python3 tools/build.py --list     # lista os alvos
+```
+
+O build usa Chrome headless e as fontes de `assets/fonts/`, então não depende
+de rede nem do Claude Design. Requer `pip install playwright` e
+`playwright install chromium`.
+
+Dois componentes do projeto — `doc-page` e `deck-stage` — só registram dentro
+do Claude Design. Fora dele o navegador ignora as tags e o layout se perde: o
+miolo sai sem margem e os slides viram duas páginas corridas. O build repõe os
+dois comportamentos por CSS (margem de 2 cm nos documentos; cada `<section>`
+como um slide de 1920 × 1080). Se um dia o layout exportado divergir do que o
+app mostra, é aqui que se olha primeiro.
 
 ---
 

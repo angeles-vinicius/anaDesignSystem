@@ -1,9 +1,9 @@
 ---
-name: Ana Carneiro Design System
-description: Sistema de design da psicanalista Ana Carneiro, derivado da capa de "Entre o Brincar e o Sintoma" — creme e verde sálvia, EB Garamond + Jost, blocos chapados e formas de brinquedo. Cobre miolo de livro, sobrecapa, site, slides de imersão, impressos e redes sociais. Use para qualquer peça da marca Ana Carneiro ou do livro.
+name: Ana Paula Carneiro Design System
+description: Sistema de design da psicanalista Ana Paula Carneiro, derivado da capa de "Entre o Brincar e o Sintoma" — creme e verde sálvia, EB Garamond + Jost, blocos chapados e formas de brinquedo. Cobre miolo de livro, sobrecapa, site, slides de imersão, impressos e redes sociais. Use para qualquer peça da marca Ana Paula Carneiro ou do livro.
 ---
 
-# Ana Carneiro Design System
+# Ana Paula Carneiro Design System
 
 Leia `readme.md` antes de desenhar — ele traz o tom de voz e as regras visuais que não estão nos tokens.
 
@@ -43,4 +43,4 @@ Miolo 800×1100 · página dupla 1180×820 · sobrecapa 1400×900 · slides 1920
 
 ## Pendências da marca
 
-Não há logotipo nem fotografia definidos. A assinatura provisória é o nome "Ana Carneiro" em EB Garamond ao lado da barra sálvia. Se precisar de foto, pergunte antes — nenhuma peça atual depende de imagem.
+Não há logotipo nem fotografia definidos. A assinatura provisória é o nome "Ana Paula Carneiro" em EB Garamond ao lado da barra sálvia. Se precisar de foto, pergunte antes — nenhuma peça atual depende de imagem.
