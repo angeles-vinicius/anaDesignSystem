@@ -48,7 +48,8 @@ CREDITOS = f"""<h1>Créditos</h1>
 
 def _texto(bruto: str) -> str:
     """Tira as tags que sobram, preservando ênfase."""
-    t = re.sub(r"<span[^>]*>|</span>", "", bruto)
+    t = re.sub(r"<br\s*/?>", " ", bruto)
+    t = re.sub(r"<span[^>]*>|</span>", "", t)
     t = re.sub(r"<(?!/?(i|b|em|strong)\b)[^>]+>", "", t)
     return re.sub(r"\s+", " ", t).strip()
 

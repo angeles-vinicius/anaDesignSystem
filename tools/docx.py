@@ -71,7 +71,8 @@ def gerar(filtro: str = "") -> list[pathlib.Path]:
         try:
             subprocess.run(["pandoc", caminho_md, "-o", str(destino),
                             "--toc", "--toc-depth=2",
-                            "--metadata", "lang=pt-BR"],
+                            "--metadata", "lang=pt-BR",
+                            "--metadata", "toc-title=Sumário"],
                            check=True, capture_output=True)
             print(f"  ->  {nome}")
             feitos.append(destino)
